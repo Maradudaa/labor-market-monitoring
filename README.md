@@ -104,7 +104,7 @@ pip install -r requirements.txt
 В корне проекта необходимо создать файл `.env`:
 
 ```text
-HH_ACCESS_TOKEN=ваш_токен
+HH_ACCESS_TOKEN=токен
 ```
 
 Файл `.env` не добавляется в Git.
