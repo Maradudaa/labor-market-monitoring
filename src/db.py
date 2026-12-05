@@ -65,6 +65,18 @@ def create_database():
         )
     """)
 
+    # Связь "вакансия -> регион, по которому она была найдена в поиске".
+    # Одна вакансия может относиться сразу к нескольким регионам.
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS api_vacancy_regions (
+            vacancy_id TEXT NOT NULL,
+            region_name TEXT NOT NULL,
+            search_area_id TEXT NOT NULL,
+            linked_at TEXT NOT NULL,
+            PRIMARY KEY (vacancy_id, region_name)
+        )
+    """)
+
     connection.commit()
     connection.close()
 
