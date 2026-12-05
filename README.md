@@ -13,32 +13,6 @@
 
 Прогнозируемый показатель — количество новых вакансий, опубликованных за неделю. Горизонт прогноза — одна следующая неделя.
 
-## Архитектура
-
-```mermaid
-flowchart TD
-    A[Исторический CSV hh.ru, 2023] --> B[historical_vacancies]
-    C[API hh.ru] --> D[api_vacancies]
-    C --> E[api_vacancy_regions]
-
-    B --> F[Подготовка и DQ]
-    D --> F
-    E --> F
-
-    F --> G[stg_vacancies]
-    G --> H[mart_daily]
-    G --> I[mart_weekly]
-
-    I --> J[Прогнозный модуль]
-    I --> K[Предметный дашборд]
-    J --> K
-
-    L[load_log] --> M[Операционный дашборд]
-    N[dq_results] --> M
-```
-
-Подробное описание архитектуры находится в `docs/architecture.md`.
-
 ## Основные компоненты
 
 - инкрементальная загрузка вакансий из API hh.ru;
@@ -73,8 +47,6 @@ labor-market-monitoring/
 ├── data/
 │   ├── raw/
 │   └── processed/
-├── docs/
-│   └── architecture.md
 ├── logs/
 ├── models/
 │   └── forecast_models.py
